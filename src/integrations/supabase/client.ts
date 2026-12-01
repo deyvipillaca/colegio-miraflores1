@@ -46,7 +46,7 @@ function createSupabaseFetch(supabaseUrl: string, supabaseKey: string): typeof f
 }
 
 
-export const modoLocal = import.meta.env.DEV &&
+export const modoLocal = (import.meta.env.DEV || import.meta.env.VITE_MODO_LOCAL === '1') &&
   !(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 const claveLocal = 'miraflores-local';
 
