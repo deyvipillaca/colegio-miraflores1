@@ -12,7 +12,16 @@ export function matches(password, stored) {
 }
 
 export async function openDatabase(location = process.env.MIRAFLORES_DATA_DIR || fileURLToPath(new URL('../datos-locales', import.meta.url))) {
-  const db = new PGlite(location);
+  // Configuración de bajo consumo para servidores pequeños (512 MB).
+  const db = new PGlite(location, {
+    postgresqlconf: [
+      'shared_buffers = 16MB',
+      'work_mem = 2MB',
+      'maintenance_work_mem = 16MB',
+      'temp_buffers = 2MB',
+      'wal_buffers = 1MB',
+    ],
+  });
   await db.transaction(async tx => {
     if ((await tx.query("select to_regclass('auth.sessions') as initialized")).rows[0].initialized) return;
     await tx.exec(`
