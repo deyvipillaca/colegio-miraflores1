@@ -11,4 +11,4 @@ ENV NODE_ENV=production \
     MIRAFLORES_DATA_DIR=/app/datos-locales
 EXPOSE 8080
 VOLUME ["/app/datos-locales"]
-CMD ["node", "--max-old-space-size=380", "local/produccion.mjs"]
+CMD ["node", "--max-old-space-size=200", "local/produccion.mjs"]
