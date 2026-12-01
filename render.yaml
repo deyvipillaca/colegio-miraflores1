@@ -1,0 +1,14 @@
+# Despliegue en Render (https://render.com) con un clic: New > Blueprint > este repositorio.
+services:
+  - type: web
+    name: colegio-miraflores
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api-local/salud
+    autoDeploy: true
+    envVars:
+      - key: MIRAFLORES_RED
+        value: "1"
+      - key: NODE_OPTIONS
+        value: "--max-old-space-size=400"

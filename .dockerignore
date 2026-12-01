@@ -1,0 +1,11 @@
+node_modules
+datos-locales
+coverage
+dist
+.output
+.nitro
+.tanstack
+.git
+.env
+.env.*
+*.log
