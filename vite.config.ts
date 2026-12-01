@@ -31,6 +31,8 @@ export default defineConfig({
       fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/datos-locales/**"] },
     },
   },
+  // Servidor de producción (Render/Docker): compila para Node en lugar de Cloudflare.
+  ...(process.env.MIRAFLORES_NODE === "1" ? { nitro: { preset: "node-server" } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
